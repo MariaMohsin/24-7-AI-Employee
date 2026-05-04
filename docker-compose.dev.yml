@@ -1,0 +1,27 @@
+# Development Override for docker-compose
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+version: '3.8'
+
+services:
+  backend:
+    # Enable hot-reload in development
+    volumes:
+      - ./backend/app:/app/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --log-level debug
+    environment:
+      DEBUG: "true"
+      SQL_ECHO: "true"
+      LOG_LEVEL: DEBUG
+
+  worker:
+    volumes:
+      - ./backend/app:/app/app
+    environment:
+      LOG_LEVEL: DEBUG
+
+  outbound-worker:
+    volumes:
+      - ./backend/app:/app/app
+    environment:
+      LOG_LEVEL: DEBUG
